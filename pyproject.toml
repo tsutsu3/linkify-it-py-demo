@@ -1,6 +1,6 @@
 [project]
 name = "tsutsu3"
-version = "1.0.0"
+version = "1.0.1"
 requires-python = ">=3.12"
 dependencies = ["flask", "pydantic", "mdurl", "linkify-it-py"]
 

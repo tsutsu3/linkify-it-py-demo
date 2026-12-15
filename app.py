@@ -1,6 +1,8 @@
 import html
 import re
+import tomllib
 from importlib.metadata import version
+from pathlib import Path
 
 import mdurl
 from flask import Flask, jsonify, render_template, request
@@ -12,6 +14,17 @@ linkify = LinkifyIt().set({"fuzzy_ip": True})
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024  # 100 KB
+
+
+def read_demo_version() -> str | None:
+    try:
+        with open(Path(__file__).with_name("pyproject.toml"), "rb") as f:
+            return str(tomllib.load(f)["project"]["version"])
+    except (OSError, KeyError, TypeError, tomllib.TOMLDecodeError):
+        return None
+
+
+DEMO_VERSION = read_demo_version()
 
 
 class Request(BaseModel):
@@ -33,9 +46,10 @@ def escape(s: str) -> str:
 
 @app.route("/version", methods=["GET"])
 def show_version():
-    """Show the version of the linkify-it-py library."""
+    """Show the versions of the demo and its libraries."""
     return jsonify(
         {
+            "demo": DEMO_VERSION,
             "mdurl": version("mdurl"),
             "linkify-it-py": version("linkify-it-py"),
         }
