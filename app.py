@@ -1,3 +1,4 @@
+import html
 import re
 from importlib.metadata import version
 
@@ -10,6 +11,7 @@ from linkify_it import LinkifyIt
 linkify = LinkifyIt().set({"fuzzy_ip": True})
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 100 * 1024  # 100 KB
 
 
 class Request(BaseModel):
@@ -57,7 +59,7 @@ def convert():
                 re.sub(r"\r?\n", "<br>", escape(text.data[last : match.index]))
             )
         result.append('<a target="_blank" href="')
-        result.append(escape(match.url))
+        result.append(html.escape(match.url, quote=True))
         result.append('">')
         result.append(escape(match.text))
         result.append("</a>")

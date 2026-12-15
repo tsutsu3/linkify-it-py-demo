@@ -31,23 +31,28 @@ body {
 
 .demo-control {
     position: absolute;
-    right: 15px;
-    top: -17px;
+    right: calc(var(--bs-gutter-x) * 0.5);
+    bottom: 100%;
+    display: flex;
+    gap: 4px;
+    padding: 3px 4px 0;
     border-radius: 6px 6px 0 0;
-    font-size: 12px;
     background-color: #ddd;
 }
 
-.demo-control a {
-    padding: 0 20px;
-}
-
-.demo-control a:first-child {
-    padding-left: 30px;
-}
-
-.demo-control a:last-child {
-    padding-right: 30px;
+.demo-control .btn {
+    padding: 1px 16px;
+    font-size: 12px;
+    border-radius: 4px 4px 0 0;
+    --bs-btn-color: #333;
+    --bs-btn-bg: #ddd;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: #333;
+    --bs-btn-hover-bg: #c8c8c8;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: #333;
+    --bs-btn-active-bg: #bbb;
+    --bs-btn-active-border-color: transparent;
 }
 
 .gh-ribbon {

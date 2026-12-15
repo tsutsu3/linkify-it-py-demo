@@ -57,7 +57,7 @@ function decode(inputText) {
     data: JSON.stringify({ data: inputText }),
     dataType: "json",
     success: function (result) {
-      $(".source").html(result.data);
+      $(".source").val(result.data);
       convert();
     },
     error: function (xhr, status, error) {
@@ -76,7 +76,6 @@ function debounceConvert() {
 $(document).ready(function () {
   // Restore content if opened by permalink
   if (location.hash && /^(#t1=)/.test(location.hash)) {
-    console.log(location.hash.slice(4));
     decode(location.hash.slice(4));
   }
 
@@ -84,7 +83,7 @@ $(document).ready(function () {
 
   $("#inputText").on("input", debounceConvert);
 
-  $("#permalink").click(function (e) {
+  $("#permalink").on("click", function (e) {
     e.preventDefault();
     permalink();
   });
@@ -95,7 +94,7 @@ $(document).ready(function () {
     event.preventDefault();
   });
 
-  $("#errorAlert .close").on("click", function () {
+  $("#errorAlert .btn-close").on("click", function () {
     console.log("close button");
     $("#errorAlert").hide();
   });

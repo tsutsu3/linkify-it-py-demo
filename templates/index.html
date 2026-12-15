@@ -4,13 +4,18 @@
     <title>linkify-it-py demo</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script src="https://cdn.jsdelivr.net/jquery/1.11.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"
+      integrity="sha384-UGSi5euAzE1p4sK41+yKs3vtdPcidmaW6fY2NUITZkjIPyMVUUYB/BV4A5Oa8uu2"
+      crossorigin="anonymous"
+    ></script>
     <script src="{{ url_for('static', filename='js/index.js')}}"></script>
 
     <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/bootstrap/3.2.0/css/bootstrap.css"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
     />
     <link
       rel="stylesheet"
@@ -24,7 +29,9 @@
 
   <body>
     <div class="container">
-      <h1>linkify-it-py <small>demo</small></h1>
+      <h1 class="mt-4">
+        linkify-it-py <small class="text-body-secondary">demo</small>
+      </h1>
       <p>
         Type text below to see linkified example. See
         <a
@@ -40,7 +47,7 @@
         role="alert"
         style="display: none"
       >
-        <button type="button" class="close" aria-label="close">&times;</button>
+        <button type="button" class="btn-close" aria-label="Close"></button>
         <span id="errorMessage"><!-- show error message --></span>
       </div>
 
@@ -48,16 +55,20 @@
     </div>
     <div class="container full-height">
       <div class="row full-height">
-        <div class="col-xs-6 full-height">
+        <div class="col-6 full-height position-relative">
           <div class="demo-control">
-            <a class="source-clear" href="#">clear</a>
-            <a id="permalink" href="#"><strong>permalink</strong></a>
+            <button type="button" class="source-clear btn fw-bold">
+              clear
+            </button>
+            <button type="button" class="btn fw-bold" id="permalink">
+              permalink
+            </button>
           </div>
           <textarea class="source full-height" id="inputText">
             {%- include 'sample.txt' %}
           </textarea>
         </div>
-        <section class="col-xs-6 full-height">
+        <section class="col-6 full-height">
           <div class="result-html full-height" id="outputText"></div>
         </section>
       </div>
