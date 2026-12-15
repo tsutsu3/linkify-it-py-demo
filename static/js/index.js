@@ -57,7 +57,7 @@ function decode(inputText) {
     data: JSON.stringify({ data: inputText }),
     dataType: "json",
     success: function (result) {
-      $(".source").html(result.data);
+      $(".source").val(result.data);
       convert();
     },
     error: function (xhr, status, error) {
@@ -76,7 +76,6 @@ function debounceConvert() {
 $(document).ready(function () {
   // Restore content if opened by permalink
   if (location.hash && /^(#t1=)/.test(location.hash)) {
-    console.log(location.hash.slice(4));
     decode(location.hash.slice(4));
   }
 
