@@ -1,7 +1,8 @@
 import re
+from importlib.metadata import version
 
 import mdurl
-from flask import Flask, render_template, request
+from flask import Flask, jsonify, render_template, request
 from pydantic import BaseModel
 
 from linkify_it import LinkifyIt
@@ -26,6 +27,17 @@ def escape(s: str) -> str:
     s = s.replace("<", "&lt;")
     s = s.replace(">", "&gt;")
     return s
+
+
+@app.route("/version", methods=["GET"])
+def show_version():
+    """Show the version of the linkify-it-py library."""
+    return jsonify(
+        {
+            "mdurl": version("mdurl"),
+            "linkify-it-py": version("linkify-it-py"),
+        }
+    )
 
 
 @app.route("/convert", methods=["POST"])
