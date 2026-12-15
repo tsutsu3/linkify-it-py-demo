@@ -83,7 +83,7 @@ $(document).ready(function () {
 
   $("#inputText").on("input", debounceConvert);
 
-  $("#permalink").click(function (e) {
+  $("#permalink").on("click", function (e) {
     e.preventDefault();
     permalink();
   });
@@ -94,7 +94,7 @@ $(document).ready(function () {
     event.preventDefault();
   });
 
-  $("#errorAlert .close").on("click", function () {
+  $("#errorAlert .btn-close").on("click", function () {
     console.log("close button");
     $("#errorAlert").hide();
   });
