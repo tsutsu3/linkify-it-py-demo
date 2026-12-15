@@ -11,6 +11,7 @@ from linkify_it import LinkifyIt
 linkify = LinkifyIt().set({"fuzzy_ip": True})
 
 app = Flask(__name__)
+app.config["MAX_CONTENT_LENGTH"] = 100 * 1024  # 100 KB
 
 
 class Request(BaseModel):
